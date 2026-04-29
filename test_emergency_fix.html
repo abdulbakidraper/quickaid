@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Fix Test</title>
+</head>
+<body>
+    <h1>Emergency Fix Test</h1>
+    
+    <!-- Simulate the same dropdown structure -->
+    <select id="emergencyType">
+        <option value="">-- Select Emergency Type --</option>
+        <option value="Medical Emergency">🏥 Medical Emergency</option>
+        <option value="Fire Emergency">🔥 Fire Emergency</option>
+        <option value="Security Emergency">👮 Security Emergency</option>
+        <option value="Hardware Button">🔘 Hardware Button</option>
+        <option value="General Emergency">⚠️ General Emergency</option>
+    </select>
+    
+    <button onclick="testEmergencyFunction()">Test Emergency Function</button>
+    
+    <div id="output"></div>
+    
+    <script>
+        function testEmergencyFunction() {
+            console.log('=== TESTING EMERGENCY FUNCTION ===');
+            
+            // Simulate the same logic from rooms.html
+            const emergencyTypeSelect = document.getElementById('emergencyType');
+            console.log('emergencyTypeSelect element:', emergencyTypeSelect);
+            
+            // Check if element exists
+            if (!emergencyTypeSelect) {
+                console.error('Emergency type dropdown not found!');
+                document.getElementById('output').innerHTML = 'Error: Emergency type dropdown not found.';
+                return;
+            }
+            
+            const selectedEmergencyType = emergencyTypeSelect.value;
+            console.log('selectedEmergencyType:', selectedEmergencyType);
+            
+            // First check if selectedEmergencyType is defined
+            if (selectedEmergencyType === undefined || selectedEmergencyType === null) {
+                console.log('selectedEmergencyType is undefined or null');
+                console.log('VALIDATION FAILED - showing alert');
+                alert('Please select an emergency type before triggering.');
+                emergencyTypeSelect.focus();
+                return;
+            }
+            
+            console.log('selectedEmergencyType.length:', selectedEmergencyType.length);
+            console.log('selectedEmergencyType.trim():', selectedEmergencyType.trim());
+            console.log('Boolean checks:', {
+                notValue: !selectedEmergencyType,
+                trimmedEmpty: selectedEmergencyType.trim() === '',
+                finalCheck: !selectedEmergencyType || selectedEmergencyType.trim() === ''
+            });
+            
+            // Validate emergency type selection (check for empty, null, undefined, or placeholder)
+            if (!selectedEmergencyType || selectedEmergencyType.trim() === '') {
+                console.log('VALIDATION FAILED - showing alert');
+                alert('Please select an emergency type before triggering.');
+                emergencyTypeSelect.focus();
+                document.getElementById('output').innerHTML = 'Please select an emergency type first.';
+                return;
+            }
+            
+            console.log('VALIDATION PASSED - proceeding with emergency trigger');
+            document.getElementById('output').innerHTML = `Emergency would be triggered with type: ${selectedEmergencyType}`;
+        }
+    </script>
+</body>
+</html>
